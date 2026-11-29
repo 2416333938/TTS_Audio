@@ -16,7 +16,7 @@
 import tkinter as tk
 
 
-def ask_input(title="请输入", prompt="", default=""):
+def ask_input(title="请输入", prompt="", default="", parent=None):
     """
     弹出一个输入框，点击"确定"后返回输入内容。
 
@@ -30,25 +30,25 @@ def ask_input(title="请输入", prompt="", default=""):
     """
     result = {"value": None}
 
-    root = tk.Tk()
-    root.title(title)
-    root.resizable(False, False)
+    dialog = tk.Tk() if parent is None else tk.Toplevel(parent)
+    dialog.title(title)
+    dialog.resizable(False, False)
 
     # 居中显示
-    root.update_idletasks()
+    dialog.update_idletasks()
     w, h = 320, 140
-    x = (root.winfo_screenwidth() - w) // 2
-    y = (root.winfo_screenheight() - h) // 2
-    root.geometry(f"{w}x{h}+{x}+{y}")
+    x = (dialog.winfo_screenwidth() - w) // 2
+    y = (dialog.winfo_screenheight() - h) // 2
+    dialog.geometry(f"{w}x{h}+{x}+{y}")
 
     # 提示文字
     if prompt:
-        tk.Label(root, text=prompt, anchor="w").pack(
+        tk.Label(dialog, text=prompt, anchor="w").pack(
             fill="x", padx=12, pady=(12, 4)
         )
 
     # 输入框
-    entry = tk.Entry(root, width=40)
+    entry = tk.Entry(dialog, width=40)
     entry.pack(padx=12, pady=4, fill="x")
     entry.insert(0, default)
     entry.focus_set()
@@ -56,14 +56,14 @@ def ask_input(title="请输入", prompt="", default=""):
 
     def on_ok(event=None):
         result["value"] = entry.get()
-        root.destroy()
+        dialog.destroy()
 
     def on_cancel(event=None):
         result["value"] = None
-        root.destroy()
+        dialog.destroy()
 
     # 按钮
-    btn_frame = tk.Frame(root)
+    btn_frame = tk.Frame(dialog)
     btn_frame.pack(pady=8)
     tk.Button(btn_frame, text="确定", width=10, command=on_ok).pack(
         side="left", padx=6
@@ -73,11 +73,16 @@ def ask_input(title="请输入", prompt="", default=""):
     )
 
     # 回车 = 确定，Esc = 取消
-    root.bind("<Return>", on_ok)
-    root.bind("<Escape>", on_cancel)
-    root.protocol("WM_DELETE_WINDOW", on_cancel)  # 点 X 视为取消
+    dialog.bind("<Return>", on_ok)
+    dialog.bind("<Escape>", on_cancel)
+    dialog.protocol("WM_DELETE_WINDOW", on_cancel)  # 点 X 视为取消
 
-    root.mainloop()
+    if parent is None:
+        dialog.mainloop()
+    else:
+        dialog.transient(parent)
+        dialog.grab_set()
+        parent.wait_window(dialog)
     return result["value"]
 
 

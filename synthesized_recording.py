@@ -146,15 +146,18 @@ def 合成并保存音频(text, filename="test_output.wav", 间隔秒数=0):
 
     print(f" 已生成 {filename}")
 
-def main():
+def main(parent=None):
+    global 合成限流器
+
     # 获取限流
     rate_input = on.ask_input(
         title="合成限流",
         prompt="请输入每秒最多合成多少个音频：",
         default="30",
+        parent=parent,
     )
     if rate_input is None:
-        raise SystemExit
+        return
 
     try:
         每秒最大合成数 = float(rate_input)
@@ -171,9 +174,10 @@ def main():
         title="间隔时间",
         prompt="请输入间隔时间（秒）：",
         default="2",
+        parent=parent,
     )
     if time_input is None:
-        raise SystemExit
+        return
 
     try:
         间隔秒数 = float(time_input)
@@ -184,7 +188,11 @@ def main():
         raise ValueError("间隔时间必须是大于或等于 0 的有限数字")
 
     # 调用函数
-    ask_input = on.ask_input(title="输入框", prompt="请输入要合成的文本（用两个空格分隔分段）：")
+    ask_input = on.ask_input(
+        title="输入框",
+        prompt="请输入要合成的文本（用两个空格分隔分段）：",
+        parent=parent,
+    )
     if ask_input is not None:
         合成并保存音频(ask_input, 间隔秒数=间隔秒数)
 

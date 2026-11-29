@@ -21,7 +21,7 @@ import Lead_reading
 root = tk.Tk()
 root.title("菜单")
 
-button1 = tk.Button(root, text="生成音频", command=lambda: synthesized_recording.main())
+button1 = tk.Button(root, text="生成音频", command=lambda: synthesized_recording.main(root))
 button2 = tk.Button(root, text="跟读朗诵", command=lambda: Lead_reading.main())
 button3 = tk.Button(root, text="退出", command=root.quit)
 button1.pack()
