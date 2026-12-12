@@ -133,3 +133,13 @@ If this project is helpful to you, you are welcome to voluntarily sponsor to sup
 - WeChat transfer: [![点击查看](docs/images/收款.png)](https://cdn.luogu.com.cn/upload/image_hosting/j21fsygr.webp)
 
 The payment QR code images are only for voluntary sponsorship. Please be aware of personal information disclosure risks.
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=2416333938%2Ftts_audio&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=2416333938/tts_audio&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=2416333938/tts_audio&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=2416333938/tts_audio&type=date&legend=top-left" />
+ </picture>
+</a>
