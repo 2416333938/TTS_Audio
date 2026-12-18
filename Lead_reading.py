@@ -1,4 +1,4 @@
-﻿# TTS大模型语音合成 - 用于教师生成录音的软件
+# TTS大模型语音合成 - 用于教师生成录音的软件
 # Copyright (C) 2026 李天月
 #
 # This program is free software: you can redistribute it and/or modify
